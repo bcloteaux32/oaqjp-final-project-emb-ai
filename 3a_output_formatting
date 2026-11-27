@@ -21,11 +21,9 @@ def emotion_detector(text_to_analyse):
     fear_score = formatted_response['emotionPredictions'][0]['emotion']['fear']
     joy_score = formatted_response['emotionPredictions'][0]['emotion']['joy']
     sadness_score = formatted_response['emotionPredictions'][0]['emotion']['sadness']
-    emotion_results = {'anger': anger_score, 
-                       'disgust': disgust_score,
-                       'fear': fear_score,
-                       'joy': joy_score,
-                       'sadness': sadness_score}
+    emotion_results = {'anger': anger_score,
+     'disgust': disgust_score, 'fear': fear_score, 
+     'joy': joy_score, 'sadness': sadness_score}    
     emotion_results['dominant_emotion'] = max(emotion_results, key=emotion_results.get)
 
     return emotion_results
