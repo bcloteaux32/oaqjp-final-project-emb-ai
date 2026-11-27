@@ -11,11 +11,9 @@ def emotion_detector(text_to_analyse):
    
     # Sending a POST request to the sentiment analysis API
     response = requests.post(url, json=myobj, headers=header)
-    print (response.text)
 
     # Parse the response from the API
     formatted_response = json.loads(response.text)
-    print (formatted_response)
     anger_score = formatted_response['emotionPredictions'][0]['emotion']['anger']
     disgust_score = formatted_response['emotionPredictions'][0]['emotion']['disgust']
     fear_score = formatted_response['emotionPredictions'][0]['emotion']['fear']
